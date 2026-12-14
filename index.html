@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SWARAJ CAB</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f5f9;
+  color: #172033;
+}
+header {
+  background: #10264a;
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+}
+header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+header p {
+  margin-bottom: 0;
+}
+.container {
+  max-width: 500px;
+  margin: 25px auto;
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #0001;
+}
+h2 {
+  text-align: center;
+  color: #10264a;
+}
+input, select {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 9px;
+  background: #f5a623;
+  color: #172033;
+  font-size: 17px;
+  font-weight: bold;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
+</style>
+</head>
+  <body>
+
+
+
+<header>
+  <h1>🚕 SWARAJ CAB</h1>
+  <p>Swaraj Tour & Travel</p>
+  <p>Your Journey, Our Responsibility</p>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2>Book Your Ride</h2>
+
+    <form id="bookingForm">
+
+      <input id="name" placeholder="Customer Name" required>
+
+      <input id="phone" type="tel"
+      placeholder="Mobile Number" required
+      pattern="[0-9]{10}">
+
+      <input id="pickup"
+      placeholder="Pickup Location" required>
+
+      <input id="drop"
+      placeholder="Drop Location" required>
+
+      <input id="date" type="date" required>
+
+      <select id="vehicle">
+        <option>Hyundai Aura Sedan</option>
+        <option>Ertiga 7 Seater</option>
+        <option>SUV</option>
+        <option>Hatchback</option>
+      </select>
+
+      <button type="submit">Submit Booking</button>
+
+    </form>
+
+    <p id="message"></p>
+  </div>
+</div>
+
+<footer>
+  © 2026 SWARAJ CAB<br>
+  Pune, Maharashtra
+</footer>
+
+<script type="module">
+ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js"; // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyDgfVIzCoIheSr7pVAxeUH45L03Tog3HM0",
+  authDomain: "swaraj-cab-39089.firebaseapp.com",
+  projectId: "swaraj-cab-39089",
+  storageBucket: "swaraj-cab-39089.firebasestorage.app",
+  messagingSenderId: "573425360120",
+  appId: "1:573425360120:web:19ee4ca6f2898a81a9af0d",
+  measurementId: "G-WCL3CR1FN2"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+document.getElementById("bookingForm")
+.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const message = document.getElementById("message");
+  message.textContent = "Booking सेव्ह होत आहे...";
+
+  try {
+    await addDoc(collection(db, "bookings"), {
+      customerName: document.getElementById("name").value,
+      customerPhone: document.getElementById("phone").value,
+      pickupLocation: document.getElementById("pickup").value,
+      dropLocation: document.getElementById("drop").value,
+      bookingDate: document.getElementById("date").value,
+      vehicleType: document.getElementById("vehicle").value,
+      status: "PENDING",
+      createdAt: serverTimestamp()
+    });
+
+    message.textContent = "Booking यशस्वी झाली!";
+    document.getElementById("bookingForm").reset();
+
+  } catch (error) {
+    console.error(error);
+    message.textContent = "Booking सेव्ह झाली नाही. Firebase तपासा.";
+  }
+});
+</script>
+</body>
+</html>
+
+
+
