@@ -1,180 +1,211 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SWARAJ CAB</title>
-
-<style>
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f5f9;
-  color: #172033;
-}
-header {
-  background: #10264a;
-  color: white;
-  padding: 25px 15px;
-  text-align: center;
-}
-header h1 {
-  margin: 0;
-  font-size: 30px;
-}
-header p {
-  margin-bottom: 0;
-}
-.container {
-  max-width: 500px;
-  margin: 25px auto;
-  padding: 20px;
-}
-.card {
-  background: white;
-  padding: 22px;
-  border-radius: 15px;
-  box-shadow: 0 3px 12px #0001;
-}
-h2 {
-  text-align: center;
-  color: #10264a;
-}
-input, select {
-  width: 100%;
-  padding: 14px;
-  margin: 9px 0;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 16px;
-}
-button {
-  width: 100%;
-  padding: 15px;
-  margin-top: 12px;
-  border: none;
-  border-radius: 9px;
-  background: #f5a623;
-  color: #172033;
-  font-size: 17px;
-  font-weight: bold;
-}
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #666;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10264a">
+  <title>SWARAJ CAB - Booking</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 18px;
+      font-family: Arial, sans-serif;
+      background: #f1f4f9; color: #172033;
+    }
+    .container {
+      max-width: 520px; margin: 18px auto; padding: 22px;
+      background: #fff; border-radius: 16px;
+      box-shadow: 0 5px 22px rgba(16,38,74,.10);
+    }
+    header {
+      margin: -22px -22px 22px; padding: 22px;
+      color: #fff; text-align: center;
+      background: #10264a; border-radius: 16px 16px 0 0;
+    }
+    header h1 { margin: 0 0 6px; font-size: 27px; }
+    header p { margin: 0; color: #e8edf7; }
+    label { display: block; margin: 15px 0 7px; font-weight: 700; }
+    input, select {
+      width: 100%; padding: 13px; border: 1px solid #cbd3df;
+      border-radius: 9px; font-size: 16px; background: #fff;
+    }
+    input:focus, select:focus { outline: 2px solid #f5a623; border-color: #f5a623; }
+    button {
+      width: 100%; margin-top: 22px; padding: 15px;
+      border: 0; border-radius: 9px; background: #f5a623;
+      color: #172033; font-size: 17px; font-weight: 700;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .6; cursor: wait; }
+    #message { margin-top: 16px; text-align: center; font-weight: 700; line-height: 1.5; }
+    .note { margin-top: 18px; color: #5b6575; font-size: 13px; text-align: center; }
+  </style>
 </head>
-  <body>
-
-
-
-<header>
-  <h1>🚕 SWARAJ CAB</h1>
-  <p>Swaraj Tour & Travel</p>
-  <p>Your Journey, Our Responsibility</p>
-</header>
-
-<div class="container">
-  <div class="card">
-    <h2>Book Your Ride</h2>
+<body>
+  <main class="container">
+    <header>
+      <h1>SWARAJ CAB</h1>
+      <p>सुरक्षित प्रवास • सोपी बुकिंग</p>
+    </header>
 
     <form id="bookingForm">
+      <label for="customerName">तुमचे पूर्ण नाव</label>
+      <input id="customerName" type="text" autocomplete="name" required maxlength="80" placeholder="नाव लिहा">
 
-      <input id="name" placeholder="Customer Name" required>
+      <label for="customerPhone">मोबाईल नंबर</label>
+      <input id="customerPhone" type="tel" inputmode="numeric" autocomplete="tel"
+             required maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10 अंकी मोबाईल नंबर">
 
-      <input id="phone" type="tel"
-      placeholder="Mobile Number" required
-      pattern="[0-9]{10}">
+      <label for="pickupLocation">पिकअप ठिकाण</label>
+      <input id="pickupLocation" type="text" required maxlength="180" placeholder="कुठून जायचे आहे?">
 
-      <input id="pickup"
-      placeholder="Pickup Location" required>
+      <label for="dropLocation">जाण्याचे ठिकाण</label>
+      <input id="dropLocation" type="text" required maxlength="180" placeholder="कुठे जायचे आहे?">
 
-      <input id="drop"
-      placeholder="Drop Location" required>
+      <label for="bookingDate">प्रवासाची तारीख</label>
+      <input id="bookingDate" type="date" required>
 
-      <input id="date" type="date" required>
-
-      <select id="vehicle" required>
-  <option value="">गाडी निवडा</option>
-  <option>Auto Rickshaw (3 Wheeler)</option>
-  <option>Hatchback</option>
-  <option>Sedan</option>
-  <option>SUV</option>
-  <option>7 Seater</option>
+      <label for="vehicleType">गाडीचा प्रकार</label>
+      <select id="vehicleType" required>
+        <option value="">गाडी निवडा</option>
+        <option value="Auto Rickshaw (3 Wheeler)">ऑटो रिक्षा (3 प्रवासी)</option>
+        <option value="Hatchback">हॅचबॅक (4 प्रवासी)</option>
+        <option value="Hyundai Aura Sedan">Hyundai Aura Sedan (4 प्रवासी)</option>
+        <option value="SUV">SUV (6 प्रवासी)</option>
+        <option value="Ertiga 7 Seater">Ertiga 7 Seater (7 प्रवासी)</option>
       </select>
-<label>प्रवासी संख्या (कमाल 4)</label>
-<select id="passengers" required>
-  <option value="">प्रवासी निवडा</option>
-  <option>1</option>
-  <option>2</option>
-  <option>3</option>
-  <option>4</option>
-</select>
-      <button type="submit">Submit Booking</button>
 
+      <label for="passengers">प्रवाशांची संख्या</label>
+      <select id="passengers" required>
+        <option value="">प्रवासी संख्या निवडा</option>
+        <option value="1">1 प्रवासी</option>
+        <option value="2">2 प्रवासी</option>
+        <option value="3">3 प्रवासी</option>
+        <option value="4">4 प्रवासी</option>
+        <option value="5">5 प्रवासी</option>
+        <option value="6">6 प्रवासी</option>
+        <option value="7">7 प्रवासी</option>
+      </select>
+
+      <button id="submitBooking" type="submit">बुकिंग पाठवा</button>
+      <div id="message" role="status" aria-live="polite"></div>
     </form>
 
-    <p id="message"></p>
-  </div>
-</div>
+    <p class="note">बुकिंग पाठवल्यानंतर SWARAJ CAB कडून संपर्क केला जाईल.</p>
+  </main>
 
-<footer>
-  © 2026 SWARAJ CAB<br>
-  Pune, Maharashtra
-</footer>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-<script type="module">
- import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
-import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js"; // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyDgfVIzCoIheSr7pVAxeUH45L03Tog3HM0",
-  authDomain: "swaraj-cab-39089.firebaseapp.com",
-  projectId: "swaraj-cab-39089",
-  storageBucket: "swaraj-cab-39089.firebasestorage.app",
-  messagingSenderId: "573425360120",
-  appId: "1:573425360120:web:19ee4ca6f2898a81a9af0d",
-  measurementId: "G-WCL3CR1FN2"
-};
+    const firebaseConfig = {
+      apiKey: "AIzaSyDgfVIzCoIheSr7pVAxeUH45L03Tog3HM0",
+      authDomain: "swaraj-cab-39089.firebaseapp.com",
+      projectId: "swaraj-cab-39089",
+      storageBucket: "swaraj-cab-39089.firebasestorage.app",
+      messagingSenderId: "573425360120",
+      appId: "1:573425360120:web:19ee4ca6f2898a81a9af0d",
+      measurementId: "G-WCL3CR1FN2"
+    };
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
-document.getElementById("bookingForm")
-.addEventListener("submit", async function(e) {
-  e.preventDefault();
+    const form = document.getElementById("bookingForm");
+    const message = document.getElementById("message");
+    const submitButton = document.getElementById("submitBooking");
+    const vehicleSelect = document.getElementById("vehicleType");
+    const passengerSelect = document.getElementById("passengers");
 
-  const message = document.getElementById("message");
-  message.textContent = "Booking सेव्ह होत आहे...";
+    // These are provisional limits. Confirm every vehicle's approved seating
+    // capacity from its registration certificate before accepting bookings.
+    const capacities = {
+      "Auto Rickshaw (3 Wheeler)": 3,
+      "Hatchback": 4,
+      "Hyundai Aura Sedan": 4,
+      "SUV": 6,
+      "Ertiga 7 Seater": 7
+    };
 
-  try {
-    await addDoc(collection(db, "bookings"), {
-      customerName: document.getElementById("name").value,
-      customerPhone: document.getElementById("phone").value,
-      pickupLocation: document.getElementById("pickup").value,
-      dropLocation: document.getElementById("drop").value,
-      bookingDate: document.getElementById("date").value,
-      vehicleType: document.getElementById("vehicle").value,
-      status: "PENDING",
-      createdAt: serverTimestamp()
+    function updatePassengerOptions() {
+      const capacity = capacities[vehicleSelect.value] || 0;
+      const current = Number(passengerSelect.value);
+      passengerSelect.innerHTML = '<option value="">प्रवासी संख्या निवडा</option>';
+
+      for (let count = 1; count <= capacity; count++) {
+        const option = document.createElement("option");
+        option.value = String(count);
+        option.textContent = count + (count === 1 ? " प्रवासी" : " प्रवासी");
+        passengerSelect.appendChild(option);
+      }
+
+      if (current >= 1 && current <= capacity) {
+        passengerSelect.value = String(current);
+      }
+    }
+
+    vehicleSelect.addEventListener("change", updatePassengerOptions);
+
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+      .toISOString().slice(0, 10);
+    document.getElementById("bookingDate").min = localToday;
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      message.textContent = "";
+
+      const customerName = document.getElementById("customerName").value.trim();
+      const customerPhone = document.getElementById("customerPhone").value.trim();
+      const pickupLocation = document.getElementById("pickupLocation").value.trim();
+      const dropLocation = document.getElementById("dropLocation").value.trim();
+      const bookingDate = document.getElementById("bookingDate").value;
+      const vehicleType = vehicleSelect.value;
+      const passengers = Number(passengerSelect.value);
+      const capacity = capacities[vehicleType] || 0;
+
+      if (!/^[6-9][0-9]{9}$/.test(customerPhone)) {
+        message.textContent = "कृपया योग्य 10 अंकी मोबाईल नंबर टाका.";
+        return;
+      }
+      if (!capacity || !passengers || passengers > capacity) {
+        message.textContent = "कृपया गाडीच्या क्षमतेनुसार प्रवासी संख्या निवडा.";
+        return;
+      }
+      if (!bookingDate || bookingDate < localToday) {
+        message.textContent = "कृपया आजची किंवा पुढील तारीख निवडा.";
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = "बुकिंग पाठवत आहे...";
+
+      try {
+        await addDoc(collection(db, "bookings"), {
+          customerName,
+          customerPhone,
+          pickupLocation,
+          dropLocation,
+          bookingDate,
+          vehicleType,
+          passengers,
+          status: "PENDING",
+          createdAt: serverTimestamp()
+        });
+
+        message.textContent = "तुमची बुकिंग विनंती पाठवली आहे. धन्यवाद!";
+        form.reset();
+        passengerSelect.innerHTML = '<option value="">प्रवासी संख्या निवडा</option>';
+      } catch (error) {
+        console.error("Booking save error:", error);
+        message.textContent = "बुकिंग पाठवता आली नाही. इंटरनेट किंवा Firebase सेटिंग तपासा.";
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "बुकिंग पाठवा";
+      }
     });
-
-    message.textContent = "Booking यशस्वी झाली!";
-    document.getElementById("bookingForm").reset();
-
-  } catch (error) {
-    console.error(error);
-    message.textContent = "Booking सेव्ह झाली नाही. Firebase तपासा.";
-  }
-});
-</script>
+  </script>
 </body>
 </html>
-
-
-
